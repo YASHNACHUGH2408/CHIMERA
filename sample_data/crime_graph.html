@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 650px;
+                 background-color: #1a1a2e;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-001", "label": "\ud83d\udccb FIR-001", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "phone:+919876543210", "label": "\ud83d\udcde +919876543210", "shape": "dot", "size": 25, "title": "Type: phone"}, {"color": "#4ECDC4", "font": {"color": "white"}, "id": "upi:fraud@paytm", "label": "\ud83d\udcb3 fraud@paytm", "shape": "dot", "size": 30, "title": "Type: upi"}, {"color": "#96CEB4", "font": {"color": "white"}, "id": "url:https://fake-cbi-verify.com.", "label": "\ud83d\udd17 https://fake-cbi-verify.c", "shape": "dot", "size": 22, "title": "Type: url"}, {"color": "#FFEAA7", "font": {"color": "white"}, "id": "tg:paytm", "label": "\u2708\ufe0f paytm", "shape": "dot", "size": 28, "title": "Type: telegram"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-002", "label": "\ud83d\udccb FIR-002", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#4ECDC4", "font": {"color": "white"}, "id": "upi:verify@ybl", "label": "\ud83d\udcb3 verify@ybl", "shape": "dot", "size": 30, "title": "Type: upi"}, {"color": "#FFEAA7", "font": {"color": "white"}, "id": "tg:https://t.me/rbiupdate", "label": "\u2708\ufe0f https://t.me/rbiupdate", "shape": "dot", "size": 28, "title": "Type: telegram"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-003", "label": "\ud83d\udccb FIR-003", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#4ECDC4", "font": {"color": "white"}, "id": "upi:scaminvest@gmail", "label": "\ud83d\udcb3 scaminvest@gmail", "shape": "dot", "size": 30, "title": "Type: upi"}, {"color": "#45B7D1", "font": {"color": "white"}, "id": "email:scaminvest@gmail.com", "label": "\ud83d\udce7 scaminvest@gmail.com", "shape": "dot", "size": 20, "title": "Type: email"}, {"color": "#96CEB4", "font": {"color": "white"}, "id": "url:https://crypto-scam-invest.com", "label": "\ud83d\udd17 https://crypto-scam-inves", "shape": "dot", "size": 22, "title": "Type: url"}, {"color": "#FFEAA7", "font": {"color": "white"}, "id": "tg:gmail", "label": "\u2708\ufe0f gmail", "shape": "dot", "size": 28, "title": "Type: telegram"}, {"color": "#FFEAA7", "font": {"color": "white"}, "id": "tg:https://t.me/fraudgrp", "label": "\u2708\ufe0f https://t.me/fraudgrp", "shape": "dot", "size": 28, "title": "Type: telegram"}, {"color": "#F39C12", "font": {"color": "white"}, "id": "btc:1BvBMSEYst", "label": "\u20bf 1BvBMSEYst...", "shape": "dot", "size": 35, "title": "Type: bitcoin"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-004", "label": "\ud83d\udccb FIR-004", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "phone:+918765432109", "label": "\ud83d\udcde +918765432109", "shape": "dot", "size": 25, "title": "Type: phone"}, {"color": "#4ECDC4", "font": {"color": "white"}, "id": "upi:prize@phonepe", "label": "\ud83d\udcb3 prize@phonepe", "shape": "dot", "size": 30, "title": "Type: upi"}, {"color": "#4ECDC4", "font": {"color": "white"}, "id": "upi:support@amazon", "label": "\ud83d\udcb3 support@amazon", "shape": "dot", "size": 30, "title": "Type: upi"}, {"color": "#45B7D1", "font": {"color": "white"}, "id": "email:support@amazon-deal.com", "label": "\ud83d\udce7 support@amazon-deal.com", "shape": "dot", "size": 20, "title": "Type: email"}, {"color": "#FFEAA7", "font": {"color": "white"}, "id": "tg:amazon", "label": "\u2708\ufe0f amazon", "shape": "dot", "size": 28, "title": "Type: telegram"}, {"color": "#FFEAA7", "font": {"color": "white"}, "id": "tg:phonepe", "label": "\u2708\ufe0f phonepe", "shape": "dot", "size": 28, "title": "Type: telegram"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-005", "label": "\ud83d\udccb FIR-005", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-006", "label": "\ud83d\udccb FIR-006", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-007", "label": "\ud83d\udccb FIR-007", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#96CEB4", "font": {"color": "white"}, "id": "url:https://fake-cbi.com.", "label": "\ud83d\udd17 https://fake-cbi.com.", "shape": "dot", "size": 22, "title": "Type: url"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-008", "label": "\ud83d\udccb FIR-008", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-009", "label": "\ud83d\udccb FIR-009", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-010", "label": "\ud83d\udccb FIR-010", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-011", "label": "\ud83d\udccb FIR-011", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-012", "label": "\ud83d\udccb FIR-012", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-013", "label": "\ud83d\udccb FIR-013", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-014", "label": "\ud83d\udccb FIR-014", "shape": "dot", "size": 45, "title": "Type: complaint"}, {"color": "#FF0000", "font": {"color": "white"}, "id": "COMPLAINT:FIR-018", "label": "\ud83d\udccb FIR-018", "shape": "dot", "size": 45, "title": "Type: complaint"}]);
+                  edges = new vis.DataSet([{"color": "#555555", "from": "COMPLAINT:FIR-001", "to": "phone:+919876543210", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-001", "to": "upi:fraud@paytm", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-001", "to": "url:https://fake-cbi-verify.com.", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-001", "to": "tg:paytm", "width": 1}, {"color": "#FF6347", "from": "phone:+919876543210", "to": "upi:fraud@paytm", "width": 2}, {"color": "#FF6347", "from": "phone:+919876543210", "to": "url:https://fake-cbi-verify.com.", "width": 2}, {"color": "#FF6347", "from": "phone:+919876543210", "to": "tg:paytm", "width": 2}, {"color": "#555555", "from": "phone:+919876543210", "to": "COMPLAINT:FIR-002", "width": 1}, {"color": "#FF6347", "from": "phone:+919876543210", "to": "upi:verify@ybl", "width": 2}, {"color": "#FF6347", "from": "phone:+919876543210", "to": "tg:https://t.me/rbiupdate", "width": 2}, {"color": "#555555", "from": "phone:+919876543210", "to": "COMPLAINT:FIR-007", "width": 1}, {"color": "#FF6347", "from": "phone:+919876543210", "to": "url:https://fake-cbi.com.", "width": 2}, {"color": "#FF6347", "from": "upi:fraud@paytm", "to": "url:https://fake-cbi-verify.com.", "width": 2}, {"color": "#FF6347", "from": "upi:fraud@paytm", "to": "tg:paytm", "width": 2}, {"color": "#555555", "from": "upi:fraud@paytm", "to": "COMPLAINT:FIR-005", "width": 1}, {"color": "#FF6347", "from": "upi:fraud@paytm", "to": "phone:+918765432109", "width": 2}, {"color": "#FF6347", "from": "upi:fraud@paytm", "to": "tg:https://t.me/fraudgrp", "width": 2}, {"color": "#555555", "from": "upi:fraud@paytm", "to": "COMPLAINT:FIR-007", "width": 1}, {"color": "#FF6347", "from": "upi:fraud@paytm", "to": "url:https://fake-cbi.com.", "width": 2}, {"color": "#FF6347", "from": "url:https://fake-cbi-verify.com.", "to": "tg:paytm", "width": 2}, {"color": "#555555", "from": "tg:paytm", "to": "COMPLAINT:FIR-005", "width": 1}, {"color": "#FF6347", "from": "tg:paytm", "to": "phone:+918765432109", "width": 2}, {"color": "#FF6347", "from": "tg:paytm", "to": "tg:https://t.me/fraudgrp", "width": 2}, {"color": "#555555", "from": "tg:paytm", "to": "COMPLAINT:FIR-007", "width": 1}, {"color": "#FF6347", "from": "tg:paytm", "to": "url:https://fake-cbi.com.", "width": 2}, {"color": "#555555", "from": "COMPLAINT:FIR-002", "to": "upi:verify@ybl", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-002", "to": "tg:https://t.me/rbiupdate", "width": 1}, {"color": "#FF6347", "from": "upi:verify@ybl", "to": "tg:https://t.me/rbiupdate", "width": 2}, {"color": "#555555", "from": "COMPLAINT:FIR-003", "to": "upi:scaminvest@gmail", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-003", "to": "email:scaminvest@gmail.com", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-003", "to": "url:https://crypto-scam-invest.com", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-003", "to": "tg:gmail", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-003", "to": "tg:https://t.me/fraudgrp", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-003", "to": "btc:1BvBMSEYst", "width": 1}, {"color": "#FF6347", "from": "upi:scaminvest@gmail", "to": "email:scaminvest@gmail.com", "width": 2}, {"color": "#FF6347", "from": "upi:scaminvest@gmail", "to": "url:https://crypto-scam-invest.com", "width": 2}, {"color": "#FF6347", "from": "upi:scaminvest@gmail", "to": "tg:gmail", "width": 2}, {"color": "#FF6347", "from": "upi:scaminvest@gmail", "to": "tg:https://t.me/fraudgrp", "width": 2}, {"color": "#FF6347", "from": "upi:scaminvest@gmail", "to": "btc:1BvBMSEYst", "width": 2}, {"color": "#FF6347", "from": "email:scaminvest@gmail.com", "to": "url:https://crypto-scam-invest.com", "width": 2}, {"color": "#FF6347", "from": "email:scaminvest@gmail.com", "to": "tg:gmail", "width": 2}, {"color": "#FF6347", "from": "email:scaminvest@gmail.com", "to": "tg:https://t.me/fraudgrp", "width": 2}, {"color": "#FF6347", "from": "email:scaminvest@gmail.com", "to": "btc:1BvBMSEYst", "width": 2}, {"color": "#FF6347", "from": "url:https://crypto-scam-invest.com", "to": "tg:gmail", "width": 2}, {"color": "#FF6347", "from": "url:https://crypto-scam-invest.com", "to": "tg:https://t.me/fraudgrp", "width": 2}, {"color": "#FF6347", "from": "url:https://crypto-scam-invest.com", "to": "btc:1BvBMSEYst", "width": 2}, {"color": "#FF6347", "from": "tg:gmail", "to": "tg:https://t.me/fraudgrp", "width": 2}, {"color": "#FF6347", "from": "tg:gmail", "to": "btc:1BvBMSEYst", "width": 2}, {"color": "#FF6347", "from": "tg:https://t.me/fraudgrp", "to": "btc:1BvBMSEYst", "width": 2}, {"color": "#555555", "from": "tg:https://t.me/fraudgrp", "to": "COMPLAINT:FIR-005", "width": 1}, {"color": "#FF6347", "from": "tg:https://t.me/fraudgrp", "to": "phone:+918765432109", "width": 2}, {"color": "#555555", "from": "COMPLAINT:FIR-004", "to": "phone:+918765432109", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-004", "to": "upi:prize@phonepe", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-004", "to": "upi:support@amazon", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-004", "to": "email:support@amazon-deal.com", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-004", "to": "tg:amazon", "width": 1}, {"color": "#555555", "from": "COMPLAINT:FIR-004", "to": "tg:phonepe", "width": 1}, {"color": "#FF6347", "from": "phone:+918765432109", "to": "upi:prize@phonepe", "width": 2}, {"color": "#FF6347", "from": "phone:+918765432109", "to": "upi:support@amazon", "width": 2}, {"color": "#FF6347", "from": "phone:+918765432109", "to": "email:support@amazon-deal.com", "width": 2}, {"color": "#FF6347", "from": "phone:+918765432109", "to": "tg:amazon", "width": 2}, {"color": "#FF6347", "from": "phone:+918765432109", "to": "tg:phonepe", "width": 2}, {"color": "#555555", "from": "phone:+918765432109", "to": "COMPLAINT:FIR-005", "width": 1}, {"color": "#FF6347", "from": "upi:prize@phonepe", "to": "upi:support@amazon", "width": 2}, {"color": "#FF6347", "from": "upi:prize@phonepe", "to": "email:support@amazon-deal.com", "width": 2}, {"color": "#FF6347", "from": "upi:prize@phonepe", "to": "tg:amazon", "width": 2}, {"color": "#FF6347", "from": "upi:prize@phonepe", "to": "tg:phonepe", "width": 2}, {"color": "#FF6347", "from": "upi:support@amazon", "to": "email:support@amazon-deal.com", "width": 2}, {"color": "#FF6347", "from": "upi:support@amazon", "to": "tg:amazon", "width": 2}, {"color": "#FF6347", "from": "upi:support@amazon", "to": "tg:phonepe", "width": 2}, {"color": "#FF6347", "from": "email:support@amazon-deal.com", "to": "tg:amazon", "width": 2}, {"color": "#FF6347", "from": "email:support@amazon-deal.com", "to": "tg:phonepe", "width": 2}, {"color": "#FF6347", "from": "tg:amazon", "to": "tg:phonepe", "width": 2}, {"color": "#555555", "from": "COMPLAINT:FIR-007", "to": "url:https://fake-cbi.com.", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -8000,
+            "springConstant": 0.001,
+            "springLength": 150
+        },
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

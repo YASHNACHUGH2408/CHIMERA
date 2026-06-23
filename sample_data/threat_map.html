@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0d68c3660a3727375115877eba8eeb5a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0d68c3660a3727375115877eba8eeb5a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0d68c3660a3727375115877eba8eeb5a = L.map(
+                "map_0d68c3660a3727375115877eba8eeb5a",
+                {
+                    center: [22.5, 78.9],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6537381d0ee80de9fa9dd04d02e9471b = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6537381d0ee80de9fa9dd04d02e9471b.addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var marker_cluster_e33732efd763e65fd285fe83c9778f73 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_a978a88b5c44816775cfcb2858fa848e = L.marker(
+                [28.7041, 77.1025],
+                {
+}
+            ).addTo(marker_cluster_e33732efd763e65fd285fe83c9778f73);
+        
+    
+            var icon_16746aa67d4315bc041ec7c53e6ef045 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8bd2726095405f33b396234cb166d937 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a053e6ee9da65bdd5bf3f20c1c18a6c3 = $(`<div id="html_a053e6ee9da65bdd5bf3f20c1c18a6c3" style="width: 100.0%; height: 100.0%;">FIR-001 Risk: HIGH (73.2/100) Delhi</div>`)[0];
+                popup_8bd2726095405f33b396234cb166d937.setContent(html_a053e6ee9da65bdd5bf3f20c1c18a6c3);
+            
+        
+
+        marker_a978a88b5c44816775cfcb2858fa848e.bindPopup(popup_8bd2726095405f33b396234cb166d937)
+        ;
+
+        
+    
+    
+            marker_a978a88b5c44816775cfcb2858fa848e.bindTooltip(
+                `<div>
+                     FIR-001 | Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a978a88b5c44816775cfcb2858fa848e.setIcon(icon_16746aa67d4315bc041ec7c53e6ef045);
+            
+    
+            var marker_be084e0c6a20036ffdd1928f4650205c = L.marker(
+                [19.076, 72.8777],
+                {
+}
+            ).addTo(marker_cluster_e33732efd763e65fd285fe83c9778f73);
+        
+    
+            var icon_b2a806692d1de4ca38ad04cc554a5e0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d7fea3c9b9d1e12cfd34329b7d9731bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_773f4519ebbc2b08880b6ce87b0a590f = $(`<div id="html_773f4519ebbc2b08880b6ce87b0a590f" style="width: 100.0%; height: 100.0%;">FIR-002 Risk: HIGH (59.5/100) Mumbai</div>`)[0];
+                popup_d7fea3c9b9d1e12cfd34329b7d9731bf.setContent(html_773f4519ebbc2b08880b6ce87b0a590f);
+            
+        
+
+        marker_be084e0c6a20036ffdd1928f4650205c.bindPopup(popup_d7fea3c9b9d1e12cfd34329b7d9731bf)
+        ;
+
+        
+    
+    
+            marker_be084e0c6a20036ffdd1928f4650205c.bindTooltip(
+                `<div>
+                     FIR-002 | Mumbai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_be084e0c6a20036ffdd1928f4650205c.setIcon(icon_b2a806692d1de4ca38ad04cc554a5e0a);
+            
+    
+            var marker_c21e6159ae187f64a52e79af94c49e72 = L.marker(
+                [26.9124, 75.7873],
+                {
+}
+            ).addTo(marker_cluster_e33732efd763e65fd285fe83c9778f73);
+        
+    
+            var icon_15b63b25e10ed475b911084347c17f7a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc07b17cc8f85dcec3bf5ef335c836b9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e9012ef8ff4783eb18763f5c69db7ca3 = $(`<div id="html_e9012ef8ff4783eb18763f5c69db7ca3" style="width: 100.0%; height: 100.0%;">FIR-004 Risk: HIGH (52.6/100) Jaipur</div>`)[0];
+                popup_fc07b17cc8f85dcec3bf5ef335c836b9.setContent(html_e9012ef8ff4783eb18763f5c69db7ca3);
+            
+        
+
+        marker_c21e6159ae187f64a52e79af94c49e72.bindPopup(popup_fc07b17cc8f85dcec3bf5ef335c836b9)
+        ;
+
+        
+    
+    
+            marker_c21e6159ae187f64a52e79af94c49e72.bindTooltip(
+                `<div>
+                     FIR-004 | Jaipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c21e6159ae187f64a52e79af94c49e72.setIcon(icon_15b63b25e10ed475b911084347c17f7a);
+            
+    
+            var marker_db503a5b9a49fd9602eef64f50078279 = L.marker(
+                [17.385, 78.4867],
+                {
+}
+            ).addTo(marker_cluster_e33732efd763e65fd285fe83c9778f73);
+        
+    
+            var icon_e779acf1e1a4d7ee59ac2241c24fbd45 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_87228a9f3f105562ce6dbf9178ca23e8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b074d178b82f7bed7652b66f37178c7 = $(`<div id="html_0b074d178b82f7bed7652b66f37178c7" style="width: 100.0%; height: 100.0%;">FIR-005 Risk: HIGH (53.9/100) Hyderabad</div>`)[0];
+                popup_87228a9f3f105562ce6dbf9178ca23e8.setContent(html_0b074d178b82f7bed7652b66f37178c7);
+            
+        
+
+        marker_db503a5b9a49fd9602eef64f50078279.bindPopup(popup_87228a9f3f105562ce6dbf9178ca23e8)
+        ;
+
+        
+    
+    
+            marker_db503a5b9a49fd9602eef64f50078279.bindTooltip(
+                `<div>
+                     FIR-005 | Hyderabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_db503a5b9a49fd9602eef64f50078279.setIcon(icon_e779acf1e1a4d7ee59ac2241c24fbd45);
+            
+    
+            var marker_2cd5f4b730f1c3046bbea16c1b8e6bb5 = L.marker(
+                [19.076, 72.8777],
+                {
+}
+            ).addTo(marker_cluster_e33732efd763e65fd285fe83c9778f73);
+        
+    
+            var icon_57a567a4b41b1634466b9acdcaa8411c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a2ed9d998d8305c5f1b29022829847a1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95bd7fc55e5c0c0c44d2b6fb1d9519d7 = $(`<div id="html_95bd7fc55e5c0c0c44d2b6fb1d9519d7" style="width: 100.0%; height: 100.0%;">FIR-007 Risk: HIGH (59.4/100) Mumbai</div>`)[0];
+                popup_a2ed9d998d8305c5f1b29022829847a1.setContent(html_95bd7fc55e5c0c0c44d2b6fb1d9519d7);
+            
+        
+
+        marker_2cd5f4b730f1c3046bbea16c1b8e6bb5.bindPopup(popup_a2ed9d998d8305c5f1b29022829847a1)
+        ;
+
+        
+    
+    
+            marker_2cd5f4b730f1c3046bbea16c1b8e6bb5.bindTooltip(
+                `<div>
+                     FIR-007 | Mumbai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2cd5f4b730f1c3046bbea16c1b8e6bb5.setIcon(icon_57a567a4b41b1634466b9acdcaa8411c);
+            
+    
+            var marker_d0eac6873875f7b4f03bce2d01296397 = L.marker(
+                [28.7041, 77.1025],
+                {
+}
+            ).addTo(marker_cluster_e33732efd763e65fd285fe83c9778f73);
+        
+    
+            var icon_3612f9ceb12b6b07191fd9612e647386 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8b04b88f9e8dc2a6db02a96167af7983 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c80c6897e444b3688757dbd3e9502b0b = $(`<div id="html_c80c6897e444b3688757dbd3e9502b0b" style="width: 100.0%; height: 100.0%;">FIR-007 Risk: HIGH (59.4/100) Delhi</div>`)[0];
+                popup_8b04b88f9e8dc2a6db02a96167af7983.setContent(html_c80c6897e444b3688757dbd3e9502b0b);
+            
+        
+
+        marker_d0eac6873875f7b4f03bce2d01296397.bindPopup(popup_8b04b88f9e8dc2a6db02a96167af7983)
+        ;
+
+        
+    
+    
+            marker_d0eac6873875f7b4f03bce2d01296397.bindTooltip(
+                `<div>
+                     FIR-007 | Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d0eac6873875f7b4f03bce2d01296397.setIcon(icon_3612f9ceb12b6b07191fd9612e647386);
+            
+    
+            var marker_e86a367f001aab091ed49bce3a2231c8 = L.marker(
+                [26.9124, 75.7873],
+                {
+}
+            ).addTo(marker_cluster_e33732efd763e65fd285fe83c9778f73);
+        
+    
+            var icon_d204c4fb18b102db05ff833020e8d85b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_718b35b45522e85d3a344bec9041891e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3239c6def7a6373eeb7858825bc471e = $(`<div id="html_f3239c6def7a6373eeb7858825bc471e" style="width: 100.0%; height: 100.0%;">FIR-008 Risk: LOW (3.5/100) Jaipur</div>`)[0];
+                popup_718b35b45522e85d3a344bec9041891e.setContent(html_f3239c6def7a6373eeb7858825bc471e);
+            
+        
+
+        marker_e86a367f001aab091ed49bce3a2231c8.bindPopup(popup_718b35b45522e85d3a344bec9041891e)
+        ;
+
+        
+    
+    
+            marker_e86a367f001aab091ed49bce3a2231c8.bindTooltip(
+                `<div>
+                     FIR-008 | Jaipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e86a367f001aab091ed49bce3a2231c8.setIcon(icon_d204c4fb18b102db05ff833020e8d85b);
+            
+    
+            marker_cluster_e33732efd763e65fd285fe83c9778f73.addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var circle_24979ae54d44a23ea6cd0f472520020a = L.circle(
+                [28.7041, 77.1025],
+                {"bubblingMouseEvents": true, "color": "#FF6600", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF6600", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21960.0, "stroke": true, "weight": 1}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var circle_78b77424a50d373046024191feb292b0 = L.circle(
+                [19.076, 72.8777],
+                {"bubblingMouseEvents": true, "color": "#FF6600", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF6600", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17850.0, "stroke": true, "weight": 1}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var circle_cfdc479a081a861e01b8bf0a3de6ecc4 = L.circle(
+                [26.9124, 75.7873],
+                {"bubblingMouseEvents": true, "color": "#FF6600", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF6600", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15780.0, "stroke": true, "weight": 1}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var circle_2b5317a140015fb577db6dffb3362bf7 = L.circle(
+                [17.385, 78.4867],
+                {"bubblingMouseEvents": true, "color": "#FF6600", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF6600", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16170.000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var circle_1e9b238afec54ff9975b1cb622ca913a = L.circle(
+                [19.076, 72.8777],
+                {"bubblingMouseEvents": true, "color": "#FF6600", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF6600", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17820.0, "stroke": true, "weight": 1}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var circle_441ca82a55f4ba04005a9c6271edca44 = L.circle(
+                [28.7041, 77.1025],
+                {"bubblingMouseEvents": true, "color": "#FF6600", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF6600", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17820.0, "stroke": true, "weight": 1}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var circle_dc327bc0266d20cdb682be7e4771a841 = L.circle(
+                [26.9124, 75.7873],
+                {"bubblingMouseEvents": true, "color": "#00C853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00C853", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8000, "stroke": true, "weight": 1}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            var heat_map_d18f4bfdd48979e2032a493a3cccf1e4 = L.heatLayer(
+                [[28.7041, 77.1025, 0.732], [19.076, 72.8777, 0.595], [26.9124, 75.7873, 0.526], [17.385, 78.4867, 0.539], [19.076, 72.8777, 0.594], [28.7041, 77.1025, 0.594], [26.9124, 75.7873, 0.035]],
+                {
+  "minOpacity": 0.2,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 15,
+}
+            );
+        
+    
+            heat_map_d18f4bfdd48979e2032a493a3cccf1e4.addTo(map_0d68c3660a3727375115877eba8eeb5a);
+        
+    
+            map_0d68c3660a3727375115877eba8eeb5a.fitBounds(
+                [[28.7041, 77.1025], [19.076, 72.8777], [26.9124, 75.7873], [17.385, 78.4867], [19.076, 72.8777], [28.7041, 77.1025], [26.9124, 75.7873]],
+                {"padding": [50, 50]}
+            );
+        
+    
+            var layer_control_be80f5abccdccf3bf3c76b0f24e03954_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_6537381d0ee80de9fa9dd04d02e9471b,
+                },
+                overlays :  {
+                    "Cases" : marker_cluster_e33732efd763e65fd285fe83c9778f73,
+                    "macro_element_d18f4bfdd48979e2032a493a3cccf1e4" : heat_map_d18f4bfdd48979e2032a493a3cccf1e4,
+                },
+            };
+            let layer_control_be80f5abccdccf3bf3c76b0f24e03954 = L.control.layers(
+                layer_control_be80f5abccdccf3bf3c76b0f24e03954_layers.base_layers,
+                layer_control_be80f5abccdccf3bf3c76b0f24e03954_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_0d68c3660a3727375115877eba8eeb5a);
+
+        
+</script>
+</html>

@@ -1,0 +1,102 @@
+[
+  {
+    "complaint_id": "FIR-001",
+    "complaint_text": "I received a call from +91-9876543210. The caller identified himself as CBI Officer Sharma from Cyber Crime Cell in Delhi. He told me that my bank account has been used for money laundering and will be seized within 24 hours. He said I need to pay a penalty of Rs 75,000 immediately. He asked me to transfer the amount to fraud@paytm. He specifically told me not to tell anyone about this call. He also sent me a link https://fake-cbi-verify.com. I was terrified.",
+    "source": "cyber_complaint"
+  },
+  {
+    "complaint_id": "FIR-002",
+    "complaint_text": "Got a WhatsApp message from +919876543210 claiming to be from RBI Mumbai. Same person also called from 9876543210. They said my KYC is expired and my account will be frozen. I was asked to pay verification fee of Rs 5000 to verify@ybl. They also asked me to join t.me/rbiupdate for further instructions. The message said ACT NOW or your account will be permanently closed.",
+    "source": "whatsapp_complaint"
+  },
+  {
+    "complaint_id": "FIR-003",
+    "complaint_text": "I was contacted on Telegram t.me/fraudgrp by someone offering cryptocurrency investment. They showed fake profits and asked me to invest Bitcoin. I transferred 0.5 BTC to wallet 1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2. After transfer, they stopped responding. Email contact was scaminvest@gmail.com. Website: https://crypto-scam-invest.com",
+    "source": "telegram_complaint"
+  },
+  {
+    "complaint_id": "FIR-004",
+    "complaint_text": "Received an email from support@amazon-deal.com in Jaipur saying I won a prize of Rs 10 lakh. They asked me to pay processing fee of Rs 2000 to prize@phonepe. Call this number 8765432109 for details. The email said this is confidential and not to share with anyone.",
+    "source": "email_complaint"
+  },
+  {
+    "complaint_id": "FIR-005",
+    "complaint_text": "Someone called from +918765432109 in Hyderabad claiming to be my bank manager. They said there is suspicious activity on my account and I need to verify immediately by sharing my OTP. They sounded very urgent and official. They asked me to pay verification charges to fraud@paytm. They also mentioned I should join t.me/fraudgrp for account verification.",
+    "source": "phone_complaint"
+  },
+  {
+    "complaint_id": "FIR-006",
+    "complaint_text": "AAj mera phone se paise nikl gye sms aaya tha or link click kiya to paise nikl gye 2000 rs",
+    "source": "live"
+  },
+  {
+    "complaint_id": "FIR-007",
+    "complaint_text": "I got a call from +91-9876543210. The person said he is a CBI officer from Delhi. He threatened me and asked to pay Rs 50000 to fraud@paytm. He also sent a link https://fake-cbi.com. Please help, I am from Mumbai.",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-008",
+    "complaint_text": "Aaj mere acc se 2000rs nikl gye m jaipur se hu and ye paise jammu m nikle h bank se pta chla",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-009",
+    "complaint_text": "I received a fake email from Kolkata. The person claimed to be from my bank and asked for my OTP. I suspect this is a phishing scam",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-010",
+    "complaint_text": "I received a fake email from Kolkata. The person claimed to be from my bank and asked for my OTP. I suspect this is a phishing scam",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-011",
+    "complaint_text": "I received a fake email from Kolkata. The person claimed to be from my bank and asked for my OTP. I suspect this is a phishing scam",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-012",
+    "complaint_text": "I received a fake email from Kolkata. The person claimed to be from my bank and asked for my OTP. I suspect this is a phishing scam",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-013",
+    "complaint_text": "I received a fake email from Kolkata. The person claimed to be from my bank and asked for my OTP. I suspect this is a phishing scam",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-014",
+    "complaint_text": "I received a fake email from Kolkata. The person claimed to be from my bank and asked for my OTP. I suspect this is a phishing scam",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-001",
+    "complaint_text": "scam mumbai 6000",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-002",
+    "complaint_text": "scam mumbai 6000",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-001",
+    "complaint_text": "fraud delhi 90000",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-018",
+    "complaint_text": "impersonation scam agra",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-001",
+    "complaint_text": " impersonation urgency scam agra 4000",
+    "source": "live_test"
+  },
+  {
+    "complaint_id": "FIR-002",
+    "complaint_text": "Lucknow scam 2000",
+    "source": "live_test"
+  }
+]
